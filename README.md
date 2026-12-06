@@ -6,9 +6,7 @@ The application combines a fine-tuned Whisper speech recognition model with a Qw
 
 ## Demo Video
 
-🎥 **Project Demonstration:** https://drive.google.com/file/d/1kGrz2MQ6Wq4bMbjJu_zYCdMrc5rgXkjc/view?usp=sharing
-
-*The demo video will be added soon.*
+🎥 **[Watch Project Demonstration](https://drive.google.com/file/d/1kGrz2MQ6Wq4bMbjJu_zYCdMrc5rgXkjc/view?usp=sharing)**
 
 ## Project Overview
 
@@ -37,7 +35,7 @@ Users can upload an audio file through the web interface. The system processes t
 - Fine-tuned for Balochi speech.
 - Used to recognize spoken Balochi and generate text transcripts.
 
-Model: https://huggingface.co/umairjamali/balochi-whisper-small-v3
+**Hugging Face:** https://huggingface.co/umairjamali/balochi-whisper-small-v3
 
 ### 2. Urdu Translation
 
@@ -47,7 +45,7 @@ Model: https://huggingface.co/umairjamali/balochi-whisper-small-v3
 - Used to translate the recognized Balochi transcript into Urdu.
 - Generates the Urdu translation from the speech recognition output.
 
-Model: https://huggingface.co/Qwen/Qwen2.5-14B-Instruct
+**Hugging Face:** https://huggingface.co/Qwen/Qwen2.5-14B-Instruct
 
 ## System Workflow
 
@@ -87,7 +85,6 @@ balochi-speech-urdu-AI/
 │   │   └── routes/
 │   │       └── audio.py
 │   │
-│   ├── .env
 │   └── .gitignore
 │
 ├── frontend/
@@ -103,8 +100,24 @@ balochi-speech-urdu-AI/
 │   ├── package.json
 │   └── vite.config.js
 │
+├── notebooks/
+│   └── balochi-whisper-small-v3-qwen14b.ipynb
+│
 └── README.md
 ```
+
+## Kaggle Notebook
+
+The Kaggle notebook contains the model inference and processing workflow for this project.
+
+**[Open Kaggle Notebook – Balochi Whisper Small V3 + Qwen 14B](https://www.kaggle.com/code/mahiali4566/balochi-whisper-small-v3-qwen14b)**
+
+The notebook demonstrates the integration of:
+
+- `umairjamali/balochi-whisper-small-v3` for Balochi speech recognition.
+- `Qwen/Qwen2.5-14B-Instruct` for Balochi-to-Urdu translation.
+- Kaggle API and notebook environment for model execution.
+- ngrok tunneling to connect the Kaggle inference service with the FastAPI backend.
 
 ## Installation and Setup
 
@@ -146,10 +159,15 @@ Activate it on Windows:
 .venv\Scripts\activate
 ```
 
-Install the backend dependencies:
+Navigate to the backend:
 
 ```bash
 cd backend
+```
+
+Install the backend dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
@@ -260,7 +278,7 @@ The application is designed to process audio uploads such as WAV and MP3, subjec
 
 **Developed as an AI-based project for Makrani Balochi Speech Recognition and Urdu Translation.**
 
-GitHub Repository: https://github.com/Maheenali4566/balochi-speech-urdu
+**GitHub Repository:** https://github.com/Maheenali4566/balochi-speech-urdu
 
 ---
 
