@@ -49,16 +49,17 @@ Users can upload an audio file through the web interface. The system processes t
 
 ## Dataset Collection and Preparation
 
-The project uses Makrani Balochi language material sourced from [Lingua.Direct](https://lingua.direct/) for preparing speech and translation evaluation samples.
+This project uses a custom-collected Makrani Balochi speech dataset. The audio recordings were personally recorded by the project developer using [Lingua.Direct](https://lingua.direct/) and prepared for speech recognition and Balochi-to-Urdu translation experiments.
 
-### Audio Data Preparation
+### Audio Data Collection
 
-The data preparation process involved:
+The audio data collection process involved:
 
-1. Finding relevant Makrani Balochi language material from Lingua.Direct.
-2. Preparing the selected Balochi speech content for recording.
-3. Recording the speech samples and saving them in WAV format.
-4. Organizing the audio samples for speech recognition experiments.
+1. Using Lingua.Direct as the recording platform.
+2. Personally recording spoken Makrani Balochi speech samples.
+3. Saving the recorded audio files in WAV format.
+4. Uploading and organizing the recordings in the project's `dataset/audio/` directory.
+5. Using the recordings for speech recognition experiments and model evaluation.
 
 ### Dataset Organization
 
@@ -83,13 +84,26 @@ It contains the following information:
 | Balochi Reference | Reference Balochi transcript |
 | Urdu Reference | Corresponding Urdu translation |
 
-The Balochi reference transcripts and Urdu translations are used as reference text when evaluating the speech recognition and translation outputs.
+The reference preparation process involved:
 
-**Data source:** [Lingua.Direct](https://lingua.direct/)
+1. Preparing Balochi reference transcripts corresponding to the recorded audio samples.
+2. Using Google Translate as an aid in preparing Urdu translations.
+3. Reviewing and verifying the Balochi transcripts and Urdu translations against the available audio and intended meanings.
+4. Organizing the reviewed reference entries in `Audio_References.xlsx`.
 
-**Data preparation:** Speech recordings and reference translations were prepared for this project.
+These reference transcripts and Urdu translations are used to compare the model-generated outputs and evaluate the performance of the speech recognition and translation components.
 
-Dataset permissions and the applicable license for the source material should be verified and documented before redistribution.
+### Data Source and Licensing
+
+- **Recording platform:** [Lingua.Direct](https://lingua.direct/)
+- **Audio collection:** Personally recorded Makrani Balochi speech samples.
+- **Translation assistance:** Google Translate.
+- **Reference preparation:** Reviewed and verified reference entries.
+- **Audio format:** WAV.
+
+The audio recordings were created by the project developer. Google Translate was used as a translation aid during reference preparation; its use does not imply that the translations are officially certified.
+
+Any third-party source material used for recording prompts should be checked for applicable usage permissions before redistribution.
 
 ## Model Selection and Evaluation
 
@@ -393,7 +407,7 @@ The application is designed to process audio uploads such as WAV and MP3, subjec
 - Never expose API keys or authentication tokens.
 - Keep Kaggle and ngrok credentials private.
 - Do not commit virtual environments, model weights, or other large generated files.
-- Verify dataset redistribution permissions before making source recordings publicly available.
+- Verify dataset redistribution permissions before making third-party source material publicly available.
 
 ## Future Improvements
 
@@ -403,6 +417,7 @@ The application is designed to process audio uploads such as WAV and MP3, subjec
 - Deploy the application for public access.
 - Add additional language support.
 - Expand the evaluation dataset with more audio samples and reference translations.
+- Conduct more extensive end-to-end evaluation of the complete speech-to-translation pipeline.
 
 ## Author
 
