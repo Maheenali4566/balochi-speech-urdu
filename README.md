@@ -91,7 +91,7 @@ The reference preparation process involved:
 3. Reviewing and verifying the Balochi transcripts and Urdu translations against the available audio and intended meanings.
 4. Organizing the reviewed reference entries in `Audio_References.xlsx`.
 
-These reference transcripts and Urdu translations are used to compare the model-generated outputs and evaluate the performance of the speech recognition and translation components.
+These reference transcripts and Urdu translations are used to compare model-generated outputs and evaluate the performance of the speech recognition and translation components.
 
 ### Data Source and Licensing
 
@@ -119,17 +119,17 @@ The models were compared using:
 - **Character Error Rate (CER):** Measures character-level transcription errors. Lower is better.
 - **Processing Time:** Measures the time required to process each audio sample.
 
-The evaluation results showed that `umairjamali/balochi-whisper-small-v3` achieved the lowest average WER and CER among the evaluated models.
+The initial model comparison identified `umairjamali/balochi-whisper-small-v3` as the selected speech recognition model.
 
 **Selected Model: Balochi Whisper Small V3**
 
-| Evaluation Metric | Average Result |
+| Evaluation Metric | Initial Model Comparison |
 |---|---:|
 | WER | 80.37% |
 | CER | 53.67% |
 | Average Processing Time | 18.35 seconds |
 
-These results supported selecting Balochi Whisper Small V3 for the speech recognition component.
+These initial comparison results supported selecting Balochi Whisper Small V3 for the speech recognition component.
 
 ### Stage 2: Balochi-to-Urdu Translation Model Evaluation
 
@@ -157,9 +157,137 @@ This demonstrated why automatic evaluation scores alone were not sufficient for 
 
 Qwen 2.5 14B was selected for the final application based on the model comparison and manual evaluation of generated outputs. It was used as the translation component in the final pipeline.
 
-**Note:** The translation evaluation used three samples per model. The results are an initial comparative evaluation rather than a comprehensive benchmark.
+**Note:** The initial translation model comparison used three samples per model. The results are an initial comparative evaluation rather than a comprehensive benchmark.
 
-### Evaluation Files
+## Final Pipeline Evaluation
+
+After selecting the Whisper and Qwen models, the complete speech-to-translation pipeline was evaluated using the three recorded Makrani Balochi audio samples and their corresponding reference transcripts and Urdu translations.
+
+The final evaluation covered five areas:
+
+1. Speech recognition accuracy.
+2. Translation-only performance.
+3. End-to-end translation performance.
+4. Error propagation between the two stages.
+5. Processing time.
+
+### 1. Automatic Speech Recognition Evaluation
+
+The `umairjamali/balochi-whisper-small-v3` model was evaluated by comparing its predicted Balochi transcripts against the Balochi reference transcripts in `Audio_References.xlsx`.
+
+| Audio Sample | WER | CER |
+|---|---:|---:|
+| query_01.wav | 80.00% | 57.92% |
+| query_02.wav | 96.43% | 72.22% |
+| query_03.wav | 72.22% | 38.82% |
+| **Average** | **82.88%** | **56.32%** |
+
+The results indicate substantial transcription errors across the three samples. Query 03 had the lowest WER and CER, while query 02 had the highest error rates.
+
+These are preliminary results based on a small evaluation dataset.
+
+**Important:** These final ASR figures were calculated against the reference transcripts in the evaluation workbook. They are separate from the earlier model-selection comparison results reported above.
+
+### 2. Translation-Only Evaluation
+
+To evaluate Qwen independently of Whisper, the reference Balochi transcripts were provided directly to Qwen as input.
+
+The generated Urdu translations were compared against the corresponding Urdu reference translations using BLEU and chrF.
+
+| Audio Sample | BLEU | chrF | Processing Time |
+|---|---:|---:|---:|
+| query_01.wav | 2.08 | 25.50 | 28.91 sec |
+| query_02.wav | 2.27 | 19.34 | 9.62 sec |
+| query_03.wav | 2.28 | 18.19 | 9.01 sec |
+| **Average** | **2.21** | **21.01** | **15.85 sec** |
+
+The generated outputs showed that Qwen did not consistently produce natural Urdu translations. Some Balochi words were retained, and some outputs differed considerably from the reference meaning.
+
+### 3. End-to-End Evaluation
+
+The complete pipeline was evaluated by passing each audio sample through Whisper for Balochi transcription and then through Qwen for Urdu translation.
+
+The final Urdu outputs were compared against the corresponding Urdu reference translations.
+
+| Audio Sample | BLEU | chrF | Qwen Processing Time |
+|---|---:|---:|---:|
+| query_01.wav | 4.91 | 35.63 | 21.14 sec |
+| query_02.wav | 2.38 | 23.20 | 6.48 sec |
+| query_03.wav | 2.56 | 13.13 | 7.87 sec |
+| **Average** | **3.28** | **23.99** | **11.83 sec** |
+
+These results represent the translation quality of the complete audio-to-Urdu pipeline on the three evaluation samples.
+
+### 4. Error Propagation Analysis
+
+Translation-only and end-to-end results were compared to investigate how Whisper-generated transcripts affected downstream translation quality.
+
+The score differences were calculated as:
+
+**End-to-end score − Translation-only score**
+
+| Audio Sample | BLEU Difference | chrF Difference |
+|---|---:|---:|
+| query_01.wav | +2.83 | +10.13 |
+| query_02.wav | +0.11 | +3.86 |
+| query_03.wav | +0.28 | -5.06 |
+| **Average Difference** | **+1.07** | **+2.98** |
+
+The results varied across samples:
+
+- Query 01 showed improvements in both BLEU and chrF.
+- Query 02 showed small improvements in both metrics.
+- Query 03 showed a small BLEU improvement but a decrease in chrF.
+
+Although the average end-to-end scores were higher than the translation-only scores, this does not establish that Whisper transcription errors improve translation. The differences reflect the behavior of the models on this particular small dataset.
+
+### 5. Processing Time Evaluation
+
+Processing time was measured separately for Whisper speech recognition and Qwen translation.
+
+Total pipeline time was calculated by adding the two model inference times.
+
+| Audio Sample | Whisper Time | Qwen Time | Total Pipeline Time |
+|---|---:|---:|---:|
+| query_01.wav | 27.44 sec | 21.14 sec | 48.58 sec |
+| query_02.wav | 13.50 sec | 6.48 sec | 19.98 sec |
+| query_03.wav | 14.11 sec | 7.87 sec | 21.98 sec |
+| **Average** | **18.35 sec** | **11.83 sec** | **30.18 sec** |
+
+The average model inference time for processing one audio sample through the complete pipeline was approximately **30.18 seconds**.
+
+*Note: Total pipeline time is calculated from separately measured Whisper and Qwen inference times. It does not include additional frontend, backend, network, or file-handling overhead.*
+
+### 6. Evaluation Summary
+
+| Evaluation Stage | Metric | Average Result |
+|---|---|---:|
+| Speech Recognition | WER | 82.88% |
+| Speech Recognition | CER | 56.32% |
+| Translation Only | BLEU | 2.21 |
+| Translation Only | chrF | 21.01 |
+| End-to-End Pipeline | BLEU | 3.28 |
+| End-to-End Pipeline | chrF | 23.99 |
+| Error Propagation | BLEU Difference | +1.07 |
+| Error Propagation | chrF Difference | +2.98 |
+| Complete Pipeline | Average Processing Time | 30.18 sec |
+
+### 7. Evaluation Limitations
+
+The current evaluation is preliminary and is based on only three Makrani Balochi audio samples.
+
+The following limitations should be considered:
+
+- The small evaluation dataset does not represent all Makrani Balochi speakers, accents, or speaking conditions.
+- High WER and CER indicate that speech recognition needs further improvement.
+- Low BLEU and chrF scores indicate that translation quality requires further development.
+- Urdu reference translations were prepared with Google Translate assistance and subsequently reviewed.
+- Automatic evaluation metrics do not fully capture meaning, fluency, or linguistic correctness.
+- Larger datasets and native-speaker validation are needed for a more reliable assessment.
+
+Further improvements may include expanding the audio dataset, adapting the speech recognition model, refining translation prompts, and evaluating outputs with native Makrani Balochi and Urdu speakers.
+
+## Evaluation Files
 
 The detailed evaluation workbooks are available in the repository:
 
@@ -207,6 +335,7 @@ balochi-speech-urdu-AI/
 │   │   └── routes/
 │   │       └── audio.py
 │   │
+│   ├── requirements.txt
 │   └── .gitignore
 │
 ├── frontend/
@@ -418,6 +547,8 @@ The application is designed to process audio uploads such as WAV and MP3, subjec
 - Add additional language support.
 - Expand the evaluation dataset with more audio samples and reference translations.
 - Conduct more extensive end-to-end evaluation of the complete speech-to-translation pipeline.
+- Improve translation fluency through additional prompt engineering and model adaptation.
+- Conduct evaluation with native speakers to assess linguistic correctness and meaning preservation.
 
 ## Author
 
