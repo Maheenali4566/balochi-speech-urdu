@@ -47,6 +47,46 @@ Users can upload an audio file through the web interface. The system processes t
 
 **Hugging Face:** https://huggingface.co/Qwen/Qwen2.5-14B-Instruct
 
+## Dataset Collection and Preparation
+
+The project uses Makrani Balochi language material sourced from [Lingua.Direct](https://lingua.direct/) for preparing speech and translation evaluation samples.
+
+### Audio Data Preparation
+
+The data preparation process involved:
+
+1. Finding relevant Makrani Balochi language material from Lingua.Direct.
+2. Preparing the selected Balochi speech content for recording.
+3. Recording the speech samples and saving them in WAV format.
+4. Organizing the audio samples for speech recognition experiments.
+
+### Reference Transcripts and Urdu Translations
+
+A reference workbook named `Audio_reference.xlsx` was prepared to organize the evaluation data.
+
+It contains the following information:
+
+| Column | Description |
+|---|---|
+| Audio | Corresponding WAV audio filename |
+| Dialect | Makrani Balochi |
+| Balochi Reference | Reference Balochi transcript |
+| Urdu Reference | Corresponding Urdu translation |
+
+The workbook currently contains three audio samples:
+
+- `query_01.wav`
+- `query_02.wav`
+- `query_03.wav`
+
+The Balochi reference transcripts and Urdu translations are used as reference text when evaluating the speech recognition and translation outputs.
+
+**Data source:** [Lingua.Direct](https://lingua.direct/)
+
+**Data preparation:** Speech recordings and reference translations were prepared for this project.
+
+Dataset permissions and the applicable license for the source material should be verified and documented before redistribution.
+
 ## Model Selection and Evaluation
 
 Before finalizing the application, multiple models were tested in two stages to identify suitable models for Makrani Balochi speech recognition and Balochi-to-Urdu translation.
@@ -105,8 +145,9 @@ The detailed evaluation workbooks are available in the repository:
 
 - [Balochi Speech Recognition Evaluation](evaluation/sheet_1_model_evaluation.xlsx)
 - [Balochi-to-Urdu Translation Evaluation](evaluation/sheet_2_model_evaluation.xlsx)
+- [Audio References and Ground-Truth Translations](evaluation/Audio_reference.xlsx)
 
-These workbooks contain model comparisons, generated outputs, reference text, evaluation metrics, and processing times.
+These workbooks provide model comparisons, reference text, generated outputs, and evaluation information.
 
 ## System Workflow
 
@@ -167,7 +208,8 @@ balochi-speech-urdu-AI/
 │
 ├── evaluation/
 │   ├── sheet_1_model_evaluation.xlsx
-│   └── sheet_2_model_evaluation.xlsx
+│   ├── sheet_2_model_evaluation.xlsx
+│   └── Audio_reference.xlsx
 │
 └── README.md
 ```
