@@ -29,7 +29,7 @@ Users can upload an audio file through the web interface. The system processes t
 
 ### 1. Balochi Speech Recognition
 
-**Model:** `umairjamali/balochi-whisper-small-v3`
+**Selected Model:** `umairjamali/balochi-whisper-small-v3`
 
 - Based on OpenAI Whisper Small.
 - Fine-tuned for Balochi speech.
@@ -39,13 +39,74 @@ Users can upload an audio file through the web interface. The system processes t
 
 ### 2. Urdu Translation
 
-**Model:** `Qwen/Qwen2.5-14B-Instruct`
+**Selected Model:** `Qwen/Qwen2.5-14B-Instruct`
 
 - Instruction-tuned large language model.
 - Used to translate the recognized Balochi transcript into Urdu.
 - Generates the Urdu translation from the speech recognition output.
 
 **Hugging Face:** https://huggingface.co/Qwen/Qwen2.5-14B-Instruct
+
+## Model Selection and Evaluation
+
+Before finalizing the application, multiple models were tested in two stages to identify suitable models for Makrani Balochi speech recognition and Balochi-to-Urdu translation.
+
+### Stage 1: Balochi Speech Recognition Model Evaluation
+
+A total of **10 speech recognition models** were evaluated using three Makrani Balochi audio samples.
+
+The models were compared using:
+
+- **Word Error Rate (WER):** Measures word-level transcription errors. Lower is better.
+- **Character Error Rate (CER):** Measures character-level transcription errors. Lower is better.
+- **Processing Time:** Measures the time required to process each audio sample.
+
+The evaluation results showed that `umairjamali/balochi-whisper-small-v3` achieved the lowest average WER and CER among the evaluated models.
+
+**Selected Model: Balochi Whisper Small V3**
+
+| Evaluation Metric | Average Result |
+|---|---:|
+| WER | 80.37% |
+| CER | 53.67% |
+| Average Processing Time | 18.35 seconds |
+
+These results supported selecting Balochi Whisper Small V3 for the speech recognition component.
+
+### Stage 2: Balochi-to-Urdu Translation Model Evaluation
+
+After generating Balochi transcripts, **10 translation models** were tested to identify a suitable model for translating Makrani Balochi text into Urdu.
+
+The evaluation considered:
+
+- BLEU score.
+- chrF score.
+- Processing time.
+- Generated Urdu output and its language quality.
+- Manual inspection for translation accuracy, meaning, and language consistency.
+
+Several models produced outputs that remained mostly in Balochi, contained mixed-language text, or generated inaccurate translations.
+
+**Why MADLAD-400 3B Was Not Selected**
+
+Although MADLAD-400 3B achieved slightly higher automatic BLEU and chrF scores than Qwen 2.5 14B in this evaluation, its generated output was not suitable for the intended Balochi-to-Urdu translation task. Manual inspection identified language and translation-quality problems, including outputs that did not provide the required Urdu translation.
+
+Therefore, automatic evaluation scores alone were not considered sufficient for selecting the final translation model.
+
+**Selected Model: Qwen 2.5 14B Instruct**
+
+Qwen 2.5 14B was selected for the final application based on the model comparison and manual evaluation of generated outputs. It was used as the translation component in the final pipeline.
+
+**Note:** The translation evaluation used three samples per model. The results are an initial comparative evaluation rather than a comprehensive benchmark.
+
+### Evaluation Files
+
+The detailed evaluation workbooks are available in the repository:
+
+- [Balochi Speech Recognition Evaluation](evaluation/sheet_1_model_evaluation.xlsx)
+- [Balochi-to-Urdu Translation Evaluation](evaluation/sheet_2_model_evaluation.xlsx)
+
+These workbooks contain model comparisons, generated outputs, reference text, evaluation metrics, and processing times.
 
 ## System Workflow
 
@@ -101,23 +162,36 @@ balochi-speech-urdu-AI/
 │   └── vite.config.js
 │
 ├── notebooks/
-│   └── balochi-whisper-small-v3-qwen14b.ipynb
+│   ├── balochi-whisper-small-v3-qwen14b.ipynb
+│   └── balochi-urdu-ai.ipynb
+│
+├── evaluation/
+│   ├── sheet_1_model_evaluation.xlsx
+│   └── sheet_2_model_evaluation.xlsx
 │
 └── README.md
 ```
 
-## Kaggle Notebook
+## Kaggle Notebooks
 
-The Kaggle notebook contains the model inference and processing workflow for this project.
+The Kaggle notebooks contain the model experimentation, evaluation, inference, and processing workflows.
+
+### 1. Final Model Inference Notebook
 
 **[Open Kaggle Notebook – Balochi Whisper Small V3 + Qwen 14B](https://www.kaggle.com/code/mahiali4566/balochi-whisper-small-v3-qwen14b)**
 
-The notebook demonstrates the integration of:
+This notebook demonstrates the final model pipeline using:
 
 - `umairjamali/balochi-whisper-small-v3` for Balochi speech recognition.
 - `Qwen/Qwen2.5-14B-Instruct` for Balochi-to-Urdu translation.
-- Kaggle API and notebook environment for model execution.
+- Kaggle environment for model execution.
 - ngrok tunneling to connect the Kaggle inference service with the FastAPI backend.
+
+### 2. Experimental Notebook
+
+**[Open Kaggle Notebook – Balochi Urdu AI](https://www.kaggle.com/code/mahiali4566/balochi-urdu-ai/edit/run/378243506)**
+
+This notebook contains the earlier experimental work associated with the project.
 
 ## Installation and Setup
 
