@@ -60,9 +60,19 @@ The data preparation process involved:
 3. Recording the speech samples and saving them in WAV format.
 4. Organizing the audio samples for speech recognition experiments.
 
+### Dataset Organization
+
+The prepared WAV recordings are organized in the `dataset/audio/` directory.
+
+The dataset currently includes the following evaluation samples:
+
+- `query_01.wav`
+- `query_02.wav`
+- `query_03.wav`
+
 ### Reference Transcripts and Urdu Translations
 
-A reference workbook named `Audio_reference.xlsx` was prepared to organize the evaluation data.
+The reference workbook `Audio_References.xlsx` is stored in the `evaluation/` directory.
 
 It contains the following information:
 
@@ -72,12 +82,6 @@ It contains the following information:
 | Dialect | Makrani Balochi |
 | Balochi Reference | Reference Balochi transcript |
 | Urdu Reference | Corresponding Urdu translation |
-
-The workbook currently contains three audio samples:
-
-- `query_01.wav`
-- `query_02.wav`
-- `query_03.wav`
 
 The Balochi reference transcripts and Urdu translations are used as reference text when evaluating the speech recognition and translation outputs.
 
@@ -127,13 +131,15 @@ The evaluation considered:
 
 Several models produced outputs that remained mostly in Balochi, contained mixed-language text, or generated inaccurate translations.
 
-**Why MADLAD-400 3B Was Not Selected**
+### Why MADLAD-400 3B Was Not Selected
 
-Although MADLAD-400 3B achieved slightly higher automatic BLEU and chrF scores than Qwen 2.5 14B in this evaluation, its generated output was not suitable for the intended Balochi-to-Urdu translation task. Manual inspection identified language and translation-quality problems, including outputs that did not provide the required Urdu translation.
+MADLAD-400 3B was also evaluated during the translation model comparison. Although it achieved slightly higher automatic BLEU and chrF scores than Qwen 2.5 14B in this evaluation, its generated outputs were unsuitable for the intended Balochi-to-Urdu translation task.
 
-Therefore, automatic evaluation scores alone were not considered sufficient for selecting the final translation model.
+During manual inspection, the model generated text in Chinese and Arabic script rather than producing the required Urdu translations. Therefore, it was not selected for the final application.
 
-**Selected Model: Qwen 2.5 14B Instruct**
+This demonstrated why automatic evaluation scores alone were not sufficient for selecting the final translation model. The actual generated language and translation quality also needed to be considered.
+
+### Selected Translation Model: Qwen 2.5 14B Instruct
 
 Qwen 2.5 14B was selected for the final application based on the model comparison and manual evaluation of generated outputs. It was used as the translation component in the final pipeline.
 
@@ -145,7 +151,7 @@ The detailed evaluation workbooks are available in the repository:
 
 - [Balochi Speech Recognition Evaluation](evaluation/sheet_1_model_evaluation.xlsx)
 - [Balochi-to-Urdu Translation Evaluation](evaluation/sheet_2_model_evaluation.xlsx)
-- [Audio References and Ground-Truth Translations](evaluation/Audio_reference.xlsx)
+- [Audio References and Ground-Truth Translations](evaluation/Audio_References.xlsx)
 
 These workbooks provide model comparisons, reference text, generated outputs, and evaluation information.
 
@@ -202,6 +208,12 @@ balochi-speech-urdu-AI/
 │   ├── package.json
 │   └── vite.config.js
 │
+├── dataset/
+│   └── audio/
+│       ├── query_01.wav
+│       ├── query_02.wav
+│       └── query_03.wav
+│
 ├── notebooks/
 │   ├── balochi-whisper-small-v3-qwen14b.ipynb
 │   └── balochi-urdu-ai.ipynb
@@ -209,7 +221,7 @@ balochi-speech-urdu-AI/
 ├── evaluation/
 │   ├── sheet_1_model_evaluation.xlsx
 │   ├── sheet_2_model_evaluation.xlsx
-│   └── Audio_reference.xlsx
+│   └── Audio_References.xlsx
 │
 └── README.md
 ```
@@ -293,7 +305,7 @@ Create a `.env` file inside the backend folder:
 HF_TOKEN=your_huggingface_token
 ```
 
-Replace the placeholder with your Hugging Face access token.
+Replace the placeholder with your Hugging Face access token if required by your backend configuration.
 
 Start the FastAPI backend from the backend directory:
 
@@ -381,6 +393,7 @@ The application is designed to process audio uploads such as WAV and MP3, subjec
 - Never expose API keys or authentication tokens.
 - Keep Kaggle and ngrok credentials private.
 - Do not commit virtual environments, model weights, or other large generated files.
+- Verify dataset redistribution permissions before making source recordings publicly available.
 
 ## Future Improvements
 
@@ -389,6 +402,7 @@ The application is designed to process audio uploads such as WAV and MP3, subjec
 - Improve translation quality and contextual understanding.
 - Deploy the application for public access.
 - Add additional language support.
+- Expand the evaluation dataset with more audio samples and reference translations.
 
 ## Author
 
